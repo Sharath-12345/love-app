@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💘</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,0,100,0.5);
+    animation: float 3s ease-in-out infinite;
+    z-index: 2;
+    width: 350px;
+    max-width: 90%;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+  }
+
+  h1 {
+    color: #ff2e63;
+    font-size: 2.3em;
+  }
+
+  h2 {
+    color: #ff2e63;
+  }
+
+  #text {
+    font-size: 1.2em;
+    color: #333;
+    min-height: 70px;
+  }
+
+  .btns {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+  }
+
+  #yesBtn {
+    background: #ff2e63;
+    color: white;
+    box-shadow: 0 0 10px pink;
+  }
+
+  #yesBtn:hover {
+    transform: scale(1.2);
+  }
+
+  #noBtn {
+    background: #ddd;
+  }
+
+  .heart {
+    position: absolute;
+    color: red;
+    animation: rise 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(100vh) scale(1); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  .bigHeart {
+    font-size: 80px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: 30px 20px;
+      width: 90%;
+    }
+    
+    h1 {
+      font-size: 1.8em;
+    }
+    
+    button {
+      padding: 10px 20px;
+      font-size: 0.9em;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Hey My Love 💕</h1>
+  <div id="text"></div>
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <div class="btns">
+    <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙄</button>
+  </div>
+</div>
+
+<script>
+  // Check device type
+  if (window.innerWidth <= 768) {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        font-family:Segoe UI, sans-serif;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        padding:20px;
+      ">
+        <div>
+          <h1 style="color:#ff2e63;">Open This On Laptop 💻</h1>
+          <p style="font-size:1.2em; margin-top:10px;">
+            This surprise is specially made for desktop only ❤️
+          </p>
+        </div>
+      </div>
+    `;
+  } else {
+
+    // ===== YOUR ORIGINAL CODE STARTS HERE =====
+
+    const lines = [
+      "From the moment you came into my life… 🌟",
+      "Everything became brighter and happier 💖"
+    ];
+
+    let index = 0;
+    let charIndex = 0;
+    let textDiv = document.getElementById("text");
+
+    function typeEffect() {
+      if (charIndex < lines[index].length) {
+        textDiv.innerHTML += lines[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, 50);
+      } else {
+        setTimeout(() => {
+          textDiv.innerHTML += "<br>";
+          index++;
+          charIndex = 0;
+          if (index < lines.length) {
+            typeEffect();
+          }
+        }, 800);
+      }
+    }
+
+    typeEffect();
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.position = "fixed";
+
+      setTimeout(() => {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const margin = 100;
+
+        const maxX = window.innerWidth - btnWidth - margin;
+        const maxY = window.innerHeight - btnHeight - margin;
+
+        const randomX = margin + (Math.random() * (maxX - margin));
+        const randomY = margin + (Math.random() * (maxY - margin));
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+      }, 1);
+    }
+
+    function yesClicked() {
+      document.getElementById("card").innerHTML = `
+        <div class="bigHeart">❤️</div>
+        <h1>YAYYYYY 😍💖</h1>
+        <p>You just made me the happiest person alive 🥹</p>
+        <p>Happy Valentine, my love 💝</p>
+        <p>Love You So Much My Bangaram 💝</p>
+        <p>Babyy 💝, Bujji, Wifeyy 🫂🫂</p>
+        <h2>Forever Yours 💍</h2>
+      `;
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 200);
+    }
+
+  }
+</script>
+
+
+</body>
+</html>
